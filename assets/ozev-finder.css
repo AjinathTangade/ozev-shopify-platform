@@ -1,0 +1,299 @@
+/* ─────────────────────────────────────────
+   ozev-finder.css
+   Asset for sections/ozev-finder.liquid
+───────────────────────────────────────── */
+
+:root {
+  --oz-green:    #00843D;
+  --oz-green-lt: #E8F5EE;
+  --oz-blue:     #1D70B8;
+  --oz-blue-lt:  #EEF4FB;
+  --oz-amber:    #F47738;
+  --oz-red:      #D4351C;
+  --oz-gray:     #505A5F;
+  --oz-light:    #F3F2F1;
+  --oz-border:   #B1B4B6;
+  --oz-text:     #0B0C0C;
+  --oz-radius:   6px;
+  --oz-shadow:   0 2px 8px rgba(0, 0, 0, .08);
+}
+
+/* ─────────────────────────────────────────
+   BASE
+───────────────────────────────────────── */
+#ozev-finder *,
+#ozev-finder *::before,
+#ozev-finder *::after {
+  box-sizing: border-box;
+  font-family: "GDS Transport", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#ozev-finder {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  color: var(--oz-text);
+}
+
+/* ─────────────────────────────────────────
+   BANNER
+───────────────────────────────────────── */
+.oz-banner {
+  background: var(--oz-green);
+  color: #fff;
+  border-radius: var(--oz-radius);
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.oz-banner-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+.oz-banner h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.oz-banner p {
+  margin: 0;
+  font-size: 14px;
+  opacity: .88;
+}
+
+/* ─────────────────────────────────────────
+   GOV.UK INFO PANEL
+───────────────────────────────────────── */
+.oz-gov-panel {
+  border-left: 5px solid var(--oz-blue);
+  background: var(--oz-blue-lt);
+  border-radius: 0 var(--oz-radius) var(--oz-radius) 0;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--oz-gray);
+}
+
+.oz-gov-panel a {
+  color: var(--oz-blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────
+   SEARCH FORM
+───────────────────────────────────────── */
+.oz-search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.oz-search-form input,
+#searchInput {
+  flex: 1 1 220px;
+  height: 44px;
+  border: 2px solid var(--oz-border);
+  border-radius: var(--oz-radius);
+  padding: 0 14px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  background: #fff;
+  color: var(--oz-text);
+  width: auto;
+}
+
+.oz-search-form input:focus,
+#searchInput:focus {
+  border-color: var(--oz-green);
+  box-shadow: 0 0 0 3px rgba(0, 132, 61, .2);
+}
+
+#searchBtn {
+  height: 44px;
+  padding: 0 24px;
+  background: var(--oz-green);
+  color: #fff;
+  border: none;
+  border-radius: var(--oz-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  white-space: nowrap;
+}
+
+#searchBtn:hover  { background: #005a2b; }
+#searchBtn:active { transform: scale(.98); }
+
+.oz-search-hint {
+  font-size: 13px;
+  color: var(--oz-gray);
+  margin-bottom: 20px;
+}
+
+/* ─────────────────────────────────────────
+   STATE MESSAGES
+───────────────────────────────────────── */
+.oz-msg {
+  padding: 16px 20px;
+  border-radius: var(--oz-radius);
+  margin: 20px 0;
+  font-size: 15px;
+}
+
+.oz-msg.loading { background: var(--oz-light); color: var(--oz-gray); }
+.oz-msg.error   { background: #FDF3F2; border-left: 4px solid var(--oz-red); color: var(--oz-red); }
+.oz-msg.empty   { background: var(--oz-light); color: var(--oz-gray); text-align: center; padding: 32px; }
+
+/* ─────────────────────────────────────────
+   RESULT COUNT
+───────────────────────────────────────── */
+.oz-result-count {
+  font-size: 14px;
+  color: var(--oz-gray);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────
+   INSTALLER CARD
+───────────────────────────────────────── */
+.oz-card {
+  background: #fff;
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--oz-shadow);
+  transition: box-shadow .15s, transform .1s;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  align-items: start;
+}
+
+.oz-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  transform: translateY(-1px);
+}
+
+.oz-card-name    { font-size: 18px; font-weight: 700; margin: 0 0 2px; }
+.oz-card-company { font-size: 14px; color: var(--oz-gray); margin: 0 0 10px; }
+
+.oz-card-detail {
+  font-size: 14px;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-card-detail svg { flex-shrink: 0; }
+
+/* ─────────────────────────────────────────
+   STATUS BADGE
+───────────────────────────────────────── */
+.oz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+
+.oz-badge.approved {
+  background: var(--oz-green-lt);
+  color: var(--oz-green);
+  border: 1px solid var(--oz-green);
+}
+
+.oz-badge.pending {
+  background: #FEF3E2;
+  color: #804A00;
+  border: 1px solid var(--oz-amber);
+}
+
+/* ─────────────────────────────────────────
+   AREA TAGS
+───────────────────────────────────────── */
+.oz-card-areas {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oz-area-tag {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--oz-light);
+  color: var(--oz-gray);
+  border: 1px solid var(--oz-border);
+}
+
+/* ─────────────────────────────────────────
+   CARD ACTIONS
+───────────────────────────────────────── */
+.oz-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.oz-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--oz-radius);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: all .15s;
+}
+
+.oz-btn-primary             { background: var(--oz-green); color: #fff; border-color: var(--oz-green); }
+.oz-btn-primary:hover       { background: #005a2b; }
+.oz-btn-secondary           { background: #fff; color: var(--oz-blue); border-color: var(--oz-blue); }
+.oz-btn-secondary:hover     { background: var(--oz-blue-lt); }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.oz-gov-ref {
+  margin-top: 32px;
+  border-top: 2px solid var(--oz-border);
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--oz-gray);
+}
+
+.oz-gov-ref a { color: var(--oz-blue); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 540px) {
+  .oz-card              { grid-template-columns: 1fr; }
+  .oz-card-actions      { flex-direction: row; }
+  .oz-btn               { flex: 1; }
+  .oz-banner            { flex-direction: column; text-align: center; }
+}

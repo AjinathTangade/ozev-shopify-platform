@@ -1,0 +1,414 @@
+{{ 'ozev-register.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ozev-register-system.js' | asset_url }}" defer></script>
+<div
+  class="page-width oz-wrap"
+  data-api-url="{{ section.settings.api_url | escape }}"
+  data-success-msg="{{ section.settings.success_message | escape }}"
+  data-error-msg="{{ section.settings.error_message | escape }}"
+  data-submitting-msg="{{ section.settings.submitting_message | escape }}"
+>
+
+  <!-- Banner -->
+  <div class="oz-banner">
+    <h1>{{ section.settings.banner_heading }}</h1>
+    <p>{{ section.settings.banner_subheading }}</p>
+  </div>
+
+  <!-- GOV.UK guidance panel -->
+  <div class="oz-gov-panel">
+    <strong>{{ section.settings.gov_panel_heading }}</strong><br>
+    {{ section.settings.gov_panel_body }}<br>
+    <a
+      href="{{ section.settings.gov_panel_link_url }}"
+      target="_blank"
+      rel="noopener"
+    >
+      {{ section.settings.gov_panel_link_text }} →
+    </a>
+  </div>
+
+  <!-- Form Card -->
+  <div class="oz-card">
+
+    <form id="installerForm" novalidate>
+
+      <!-- Personal Information -->
+      <div class="oz-section">
+        <div class="oz-title">{{ section.settings.section_personal_title }}</div>
+
+        <div class="oz-grid">
+          <div class="oz-field">
+            <label for="reg-fullName">{{ section.settings.label_full_name }}</label>
+            <input
+              type="text"
+              id="reg-fullName"
+              name="fullName"
+              placeholder="{{ section.settings.placeholder_full_name }}"
+              required
+            >
+          </div>
+          <div class="oz-field">
+            <label for="reg-companyName">{{ section.settings.label_company }}</label>
+            <input
+              type="text"
+              id="reg-companyName"
+              name="companyName"
+              placeholder="{{ section.settings.placeholder_company }}"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="oz-grid">
+          <div class="oz-field">
+            <label for="reg-email">{{ section.settings.label_email }}</label>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              placeholder="{{ section.settings.placeholder_email }}"
+              required
+            >
+          </div>
+          <div class="oz-field">
+            <label for="reg-phone">{{ section.settings.label_phone }}</label>
+            <input
+              type="text"
+              id="reg-phone"
+              name="phone"
+              placeholder="{{ section.settings.placeholder_phone }}"
+              required
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="oz-section">
+        <div class="oz-title">{{ section.settings.section_location_title }}</div>
+
+        <div class="oz-grid">
+          <div class="oz-field">
+            <label for="reg-city">{{ section.settings.label_city }}</label>
+            <input
+              type="text"
+              id="reg-city"
+              name="city"
+              placeholder="{{ section.settings.placeholder_city }}"
+              required
+            >
+          </div>
+          <div class="oz-field">
+            <label for="reg-postcode">{{ section.settings.label_postcode }}</label>
+            <input
+              type="text"
+              id="reg-postcode"
+              name="postcode"
+              placeholder="{{ section.settings.placeholder_postcode }}"
+              required
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Qualifications -->
+      <div class="oz-section">
+        <div class="oz-title">{{ section.settings.section_qualifications_title }}</div>
+
+        <div class="oz-field">
+          <label for="reg-qualifications">{{ section.settings.label_qualifications }}</label>
+          <textarea
+            id="reg-qualifications"
+            name="qualifications"
+            placeholder="{{ section.settings.placeholder_qualifications }}"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="oz-section">
+        <div class="oz-title">{{ section.settings.section_documents_title }}</div>
+
+        <div class="oz-upload-grid">
+
+          <label class="oz-upload" id="upload-edition18">
+            <input type="file" name="edition18" accept=".pdf,.jpg,.jpeg,.png" required>
+            <div class="oz-upload-icon">📄</div>
+            <h4>{{ section.settings.upload_edition18_label }}</h4>
+            <p>{{ section.settings.upload_hint }}</p>
+            <span class="oz-upload-chosen"></span>
+          </label>
+
+          <label class="oz-upload" id="upload-ozev">
+            <input type="file" name="ozev" accept=".pdf,.jpg,.jpeg,.png" required>
+            <div class="oz-upload-icon">⚡</div>
+            <h4>{{ section.settings.upload_ozev_label }}</h4>
+            <p>{{ section.settings.upload_hint }}</p>
+            <span class="oz-upload-chosen"></span>
+          </label>
+
+          <label class="oz-upload" id="upload-insurance">
+            <input type="file" name="insurance" accept=".pdf,.jpg,.jpeg,.png" required>
+            <div class="oz-upload-icon">🛡</div>
+            <h4>{{ section.settings.upload_insurance_label }}</h4>
+            <p>{{ section.settings.upload_hint }}</p>
+            <span class="oz-upload-chosen"></span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="oz-btn" id="submitBtn">
+        {{ section.settings.submit_btn_label }} →
+      </button>
+
+    </form>
+
+    <div id="message" role="alert" aria-live="polite"></div>
+
+  </div><!-- /oz-card -->
+
+</div><!-- /oz-wrap -->
+
+
+
+{% schema %}
+{
+  "name": "OZEV Installer Register",
+  "tag": "section",
+  "class": "ozev-register-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Banner Heading",
+      "default": "Register as an OZEV installer"
+    },
+    {
+      "type": "text",
+      "id": "banner_subheading",
+      "label": "Banner Subheading",
+      "default": "Join Techtron's network of certified EV chargepoint installers. All applications are reviewed within 2–3 business days."
+    },
+    {
+      "type": "header",
+      "content": "GOV.UK Guidance Panel"
+    },
+    {
+      "type": "text",
+      "id": "gov_panel_heading",
+      "label": "Panel Heading",
+      "default": "Need to become OZEV-authorised first?"
+    },
+    {
+      "type": "textarea",
+      "id": "gov_panel_body",
+      "label": "Panel Body Text",
+      "default": "If you are not yet registered with OZEV, visit the official guidance before applying here."
+    },
+    {
+      "type": "text",
+      "id": "gov_panel_link_text",
+      "label": "Panel Link Text",
+      "default": "How to become an authorised installer — GOV.UK"
+    },
+    {
+      "type": "url",
+      "id": "gov_panel_link_url",
+      "label": "Panel Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Section Titles"
+    },
+    {
+      "type": "text",
+      "id": "section_personal_title",
+      "label": "Personal Section Title",
+      "default": "Personal Information"
+    },
+    {
+      "type": "text",
+      "id": "section_location_title",
+      "label": "Location Section Title",
+      "default": "Location & service areas"
+    },
+    {
+      "type": "text",
+      "id": "section_qualifications_title",
+      "label": "Qualifications Section Title",
+      "default": "Qualifications"
+    },
+    {
+      "type": "text",
+      "id": "section_documents_title",
+      "label": "Documents Section Title",
+      "default": "Required Documents"
+    },
+    {
+      "type": "header",
+      "content": "Field Labels"
+    },
+    {
+      "type": "text",
+      "id": "label_full_name",
+      "label": "Full Name Label",
+      "default": "Full Name"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_full_name",
+      "label": "Full Name Placeholder",
+      "default": "John Smith"
+    },
+    {
+      "type": "text",
+      "id": "label_company",
+      "label": "Company Label",
+      "default": "Company Name"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_company",
+      "label": "Company Placeholder",
+      "default": "Techtron EV Ltd"
+    },
+    {
+      "type": "text",
+      "id": "label_email",
+      "label": "Email Label",
+      "default": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_email",
+      "label": "Email Placeholder",
+      "default": "john@example.com"
+    },
+    {
+      "type": "text",
+      "id": "label_phone",
+      "label": "Phone Label",
+      "default": "Phone Number"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_phone",
+      "label": "Phone Placeholder",
+      "default": "+44 7700 900000"
+    },
+    {
+      "type": "text",
+      "id": "label_city",
+      "label": "City Label",
+      "default": "Primary city / town"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_city",
+      "label": "City Placeholder",
+      "default": "Manchester"
+    },
+    {
+      "type": "text",
+      "id": "label_postcode",
+      "label": "Postcode Label",
+      "default": "Postcode"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_postcode",
+      "label": "Postcode Placeholder",
+      "default": "M1 1AA"
+    },
+    {
+      "type": "text",
+      "id": "label_qualifications",
+      "label": "Qualifications Label",
+      "default": "Qualifications & Certifications"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_qualifications",
+      "label": "Qualifications Placeholder",
+      "default": "18th Edition, NVQ Level 3, OZEV Authorised Installer..."
+    },
+    {
+      "type": "header",
+      "content": "Document Uploads"
+    },
+    {
+      "type": "text",
+      "id": "upload_edition18_label",
+      "label": "18th Edition Label",
+      "default": "18th Edition Certificate"
+    },
+    {
+      "type": "text",
+      "id": "upload_ozev_label",
+      "label": "OZEV Certificate Label",
+      "default": "OZEV Certificate"
+    },
+    {
+      "type": "text",
+      "id": "upload_insurance_label",
+      "label": "Insurance Label",
+      "default": "Insurance Document"
+    },
+    {
+      "type": "text",
+      "id": "upload_hint",
+      "label": "Upload Hint Text",
+      "default": "Upload PDF or JPG"
+    },
+    {
+      "type": "header",
+      "content": "Submit Button & Messages"
+    },
+    {
+      "type": "text",
+      "id": "submit_btn_label",
+      "label": "Submit Button Label",
+      "default": "Submit Application"
+    },
+    {
+      "type": "text",
+      "id": "submitting_message",
+      "label": "Submitting Message",
+      "default": "Submitting application..."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Application submitted successfully! We will be in touch within 2-3 business days."
+    },
+    {
+      "type": "text",
+      "id": "error_message",
+      "label": "Generic Error Message",
+      "default": "Server error. Please try again."
+    },
+    {
+      "type": "header",
+      "content": "API Settings"
+    },
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API Base URL",
+      "default": "https://techtron-ozev-api.onrender.com"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OZEV Installer Registration"
+    }
+  ]
+}
+{% endschema %}

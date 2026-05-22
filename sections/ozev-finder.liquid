@@ -1,0 +1,213 @@
+{{ 'ozev-finder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ozev-finder-system.js' | asset_url }}" defer></script>
+<div class="page-width">
+
+  <div
+    id="ozev-finder"
+    data-api-url="{{ section.settings.api_url | escape }}"
+    data-no-results-text="{{ section.settings.no_results_text | escape }}"
+    data-loading-text="{{ section.settings.loading_text | escape }}"
+    data-error-text="{{ section.settings.error_text | escape }}"
+    data-become-installer-url="{{ section.settings.become_installer_url | escape }}"
+    data-gov-register-url="{{ section.settings.gov_register_url | escape }}"
+  >
+
+    <!-- Header Banner -->
+    <div class="oz-banner">
+      <div class="oz-banner-icon">{{ section.settings.banner_icon }}</div>
+      <div>
+        <h1>{{ section.settings.banner_heading }}</h1>
+        <p>{{ section.settings.banner_subheading }}</p>
+      </div>
+    </div>
+
+    <!-- GOV.UK info panel -->
+    <div class="oz-gov-panel">
+      <strong>{{ section.settings.gov_panel_heading }}</strong><br>
+      {{ section.settings.gov_panel_body }}<br>
+      <a href="{{ section.settings.gov_register_url }}" target="_blank" rel="noopener">
+        {{ section.settings.gov_panel_link_text }} →
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="oz-search-form">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="{{ section.settings.search_placeholder }}"
+        autocomplete="off"
+        aria-label="{{ section.settings.search_placeholder }}"
+      >
+      <button id="searchBtn">
+        {{ section.settings.search_btn_label }}
+      </button>
+    </div>
+
+    <p class="oz-search-hint">{{ section.settings.search_hint }}</p>
+
+    <!-- Results -->
+    <div id="results" role="region" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <div class="oz-gov-ref">
+      <p>{{ section.settings.footer_note }}</p>
+      <p>
+        {{ section.settings.footer_installer_prompt }}
+        <a href="{{ section.settings.become_installer_url }}">
+          {{ section.settings.footer_installer_link_text }} →
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+{% schema %}
+{
+  "name": "OZEV Installer Finder",
+  "tag": "section",
+  "class": "ozev-finder-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner"
+    },
+    {
+      "type": "text",
+      "id": "banner_icon",
+      "label": "Banner Icon (emoji)",
+      "default": "⚡"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Banner Heading",
+      "default": "Find an OZEV-approved installer"
+    },
+    {
+      "type": "text",
+      "id": "banner_subheading",
+      "label": "Banner Subheading",
+      "default": "Search Techtron's vetted network of certified EV chargepoint installers in your area."
+    },
+    {
+      "type": "header",
+      "content": "GOV.UK Info Panel"
+    },
+    {
+      "type": "text",
+      "id": "gov_panel_heading",
+      "label": "Panel Heading",
+      "default": "Looking for the official government list?"
+    },
+    {
+      "type": "textarea",
+      "id": "gov_panel_body",
+      "label": "Panel Body Text",
+      "default": "The full national register of authorised EV chargepoint installers is maintained by the Office for Zero Emission Vehicles (OZEV)."
+    },
+    {
+      "type": "text",
+      "id": "gov_panel_link_text",
+      "label": "Panel Link Text",
+      "default": "View the official installer register"
+    },
+    {
+      "type": "url",
+      "id": "gov_register_url",
+      "label": "Official Register URL"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Postcode (e.g. M1 1AA)"
+    },
+    {
+      "type": "text",
+      "id": "search_btn_label",
+      "label": "Search Button Label",
+      "default": "Search"
+    },
+    {
+      "type": "text",
+      "id": "search_hint",
+      "label": "Search Hint Text",
+      "default": "Enter a city name or postcode — partial matches are supported."
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "Loading Message",
+      "default": "Searching installers..."
+    },
+    {
+      "type": "text",
+      "id": "no_results_text",
+      "label": "No Results Message",
+      "default": "No installers found for that location."
+    },
+    {
+      "type": "text",
+      "id": "error_text",
+      "label": "Error Message",
+      "default": "Failed to load installers. Please try again."
+    },
+    {
+      "type": "header",
+      "content": "Footer"
+    },
+    {
+      "type": "text",
+      "id": "footer_note",
+      "label": "Footer Note",
+      "default": "All Techtron-listed installers have been verified against OZEV requirements."
+    },
+    {
+      "type": "text",
+      "id": "footer_installer_prompt",
+      "label": "Footer Installer Prompt",
+      "default": "Are you a qualified installer?"
+    },
+    {
+      "type": "text",
+      "id": "footer_installer_link_text",
+      "label": "Footer Installer Link Text",
+      "default": "Register on our portal"
+    },
+    {
+      "type": "url",
+      "id": "become_installer_url",
+      "label": "Become Installer Page URL"
+    },
+    {
+      "type": "header",
+      "content": "API Settings"
+    },
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API Base URL",
+      "default": "https://techtron-ozev-api.onrender.com"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OZEV Installer Finder"
+    }
+  ]
+}
+{% endschema %}

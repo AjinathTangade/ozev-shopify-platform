@@ -1,0 +1,201 @@
+{{ 'ozev-admin.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ozev-admin-panel.js' | asset_url }}" defer></script>
+<div class="page-width ozev-admin-wrap">
+
+  <!-- TOPBAR -->
+  <div class="ozev-topbar">
+    <div class="ozev-topbar-brand">
+      <span class="badge">{{ section.settings.badge_label }}</span>
+      <h1>{{ section.settings.topbar_title }}</h1>
+    </div>
+    <button id="logoutBtn" aria-label="Logout">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      {{ section.settings.logout_label }}
+    </button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="ozev-main">
+
+    <!-- LOGIN -->
+    <div id="loginSection">
+      <h2>{{ section.settings.login_heading }}</h2>
+      <p class="sub">{{ section.settings.login_subheading }}</p>
+
+      <div class="ozev-field">
+        <label for="ozev-email">{{ section.settings.email_label }}</label>
+        <input
+          type="email"
+          id="ozev-email"
+          placeholder="{{ section.settings.email_placeholder }}"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="ozev-field">
+        <label for="ozev-password">{{ section.settings.password_label }}</label>
+        <input
+          type="password"
+          id="ozev-password"
+          placeholder="{{ section.settings.password_placeholder }}"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button id="loginBtn">{{ section.settings.login_btn_label }}</button>
+      <div id="loginMsg" role="alert" aria-live="polite"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashSection" aria-live="polite">
+      <div class="dash-header">
+        <h2>
+          {{ section.settings.dashboard_heading }}
+          <span class="count-pill" id="countPill">0</span>
+        </h2>
+      </div>
+      <div id="listMsg" role="status"></div>
+      <div id="installerList"></div>
+    </div>
+
+  </div><!-- /ozev-main -->
+
+</div><!-- /ozev-admin-wrap -->
+
+<script>
+  window.OZEV_CONFIG = {
+    apiUrl:          {{ section.settings.api_url | json }},
+    emptyStateText:  {{ section.settings.empty_state_text | json }},
+    deleteConfirm:   {{ section.settings.delete_confirm_text | json }},
+    loadingText:     {{ section.settings.loading_text | json }}
+  };
+</script>
+
+
+
+{% schema %}
+{
+  "name": "OZEV Admin",
+  "tag": "section",
+  "class": "ozev-admin-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Topbar"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge Label",
+      "default": "OZEV"
+    },
+    {
+      "type": "text",
+      "id": "topbar_title",
+      "label": "Topbar Title",
+      "default": "Installer Admin"
+    },
+    {
+      "type": "text",
+      "id": "logout_label",
+      "label": "Logout Button Text",
+      "default": "Logout"
+    },
+    {
+      "type": "header",
+      "content": "Login Panel"
+    },
+    {
+      "type": "text",
+      "id": "login_heading",
+      "label": "Login Heading",
+      "default": "Admin Login"
+    },
+    {
+      "type": "text",
+      "id": "login_subheading",
+      "label": "Login Subheading",
+      "default": "Sign in to manage installer registrations."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email Field Label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "admin@example.com"
+    },
+    {
+      "type": "text",
+      "id": "password_label",
+      "label": "Password Field Label",
+      "default": "Password"
+    },
+    {
+      "type": "text",
+      "id": "password_placeholder",
+      "label": "Password Placeholder",
+      "default": "••••••••"
+    },
+    {
+      "type": "text",
+      "id": "login_btn_label",
+      "label": "Login Button Text",
+      "default": "Sign In"
+    },
+    {
+      "type": "header",
+      "content": "Dashboard"
+    },
+    {
+      "type": "text",
+      "id": "dashboard_heading",
+      "label": "Dashboard Heading",
+      "default": "Registrations"
+    },
+    {
+      "type": "text",
+      "id": "empty_state_text",
+      "label": "Empty State Message",
+      "default": "No installer registrations yet."
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "Loading Message",
+      "default": "Loading registrations…"
+    },
+    {
+      "type": "text",
+      "id": "delete_confirm_text",
+      "label": "Delete Confirmation Text",
+      "default": "Delete this installer registration? This cannot be undone."
+    },
+    {
+      "type": "header",
+      "content": "API Settings"
+    },
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API Base URL",
+      "default": "https://techtron-ozev-api.onrender.com"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OZEV Admin"
+    }
+  ]
+}
+{% endschema %}
